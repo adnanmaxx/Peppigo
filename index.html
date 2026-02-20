@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peppigo | Luxury Tandoori & Biryani in Pulwama</title>
+    <meta name="description" content="Experience the finest Tandoori, Biryani, and luxury dining in Pulwama. Peppigo delivers happiness.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+    <!-- Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#D60000', // Primary Red from requirements
+                            dark: '#0f0f0f',
+                            surface: '#1a1a1a',
+                            light: '#f4f4f4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-brand-dark text-white font-sans antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="bg-brand-red p-1.5 rounded-lg group-hover:rotate-12 transition-transform">
+                    <span class="material-symbols-outlined text-white">restaurant</span>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tighter">peppigo</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-brand-red transition-colors">About</a>
+                <a href="#menu" class="nav-link text-sm font-medium text-gray-300 hover:text-brand-red transition-colors">Menu</a>
+                <a href="#reviews" class="nav-link text-sm font-medium text-gray-300 hover:text-brand-red transition-colors">Reviews</a>
+                <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-brand-red transition-colors">Contact</a>
+            </div>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="hidden md:flex bg-brand-red hover:bg-red-700 text-white px-6 py-2.5 rounded-full text-sm font-bold transition-transform hover:scale-105">
+                    Order Now
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center gap-8 md:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-gray-400 hover:text-white">
+                <span class="material-symbols-outlined text-4xl">close</span>
+            </button>
+            <a href="#about" class="text-2xl font-bold hover:text-brand-red mobile-link">About</a>
+            <a href="#menu" class="text-2xl font-bold hover:text-brand-red mobile-link">Menu</a>
+            <a href="#reviews" class="text-2xl font-bold hover:text-brand-red mobile-link">Reviews</a>
+            <a href="#contact" class="text-2xl font-bold hover:text-brand-red mobile-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/80 to-brand-dark/40 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=2500&auto=format&fit=crop" 
+                 alt="Luxury Tandoori Chicken" 
+                 class="w-full h-full object-cover animate-slow-zoom">
+        </div>
+
+        <div class="relative z-20 container mx-auto px-6 text-center fade-in-up">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Premium Dining in Pulwama</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-black mb-6 tracking-tighter leading-none">
+                peppigo
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-300 font-light mb-10 max-w-2xl mx-auto">
+                We Deliver <span class="text-brand-red font-semibold italic">Happiness.</span>
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-10 py-4 bg-brand-red text-white rounded-full font-bold text-lg shadow-[0_0_30px_rgba(214,0,0,0.4)] hover:shadow-[0_0_50px_rgba(214,0,0,0.6)] transition-all hover:-translate-y-1">
+                    View Menu
+                </a>
+                <a href="https://wa.me/91XXXXXXXXXX" class="w-full sm:w-auto px-10 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/10 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="w-6 h-6" alt="WhatsApp">
+                    Order on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-brand-dark relative">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative grid grid-cols-2 gap-4 reveal-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Restaurant Interior" class="rounded-2xl w-full h-64 object-cover mt-12">
+                    <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=800&q=80" alt="Chef Cooking" class="rounded-2xl w-full h-64 object-cover">
+                </div>
+                <div class="reveal-on-scroll">
+                    <h2 class="text-brand-red font-bold tracking-widest uppercase text-sm mb-4">Our Story</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">A Culinary Symphony of Pulwama.</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        Step into a world of cozy atmosphere and culinary excellence. Our journey began with a simple mission: to bring authentic, high-end flavors to the heart of Pulwama.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        From our signature <span class="text-white font-medium">Tandoori chicken</span> charred to perfection, to our aromatic <span class="text-white font-medium">Biryani</span> layered with spices, every bite is crafted with passion and served with our famous friendly hospitality.
+                    </p>
+                    <div class="flex gap-12 border-t border-white/10 pt-8">
+                        <div>
+                            <span class="block text-4xl font-bold text-white mb-1">10+</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Years Experience</span>
+                        </div>
+                        <div>
+                            <span class="block text-4xl font-bold text-white mb-1">15k+</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Happy Customers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Categories -->
+    <section id="menu" class="py-24 bg-brand-surface">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-4xl font-bold mb-4">Our Menu</h2>
+                <div class="h-1 w-20 bg-brand-red mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+                <!-- Category Cards -->
+                <div class="category-card group cursor-pointer reveal-on-scroll" style="transition-delay: 0ms;">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-3">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500" alt="Tandoori" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-brand-red/20 transition-colors"></div>
+                    </div>
+                    <h4 class="font-bold text-center group-hover:text-brand-red transition-colors">Tandoori Specials</h4>
+                </div>
+
+                <div class="category-card group cursor-pointer reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-3">
+                        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500" alt="Biryani" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-brand-red/20 transition-colors"></div>
+                    </div>
+                    <h4 class="font-bold text-center group-hover:text-brand-red transition-colors">Biryani</h4>
+                </div>
+
+                <div class="category-card group cursor-pointer reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-3">
+                        <img src="https://images.unsplash.com/photo-1626777552726-4a6531934b20?w=500" alt="Rolls" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-brand-red/20 transition-colors"></div>
+                    </div>
+                    <h4 class="font-bold text-center group-hover:text-brand-red transition-colors">Chicken Tikka Rolls</h4>
+                </div>
+
+                <div class="category-card group cursor-pointer reveal-on-scroll" style="transition-delay: 300ms;">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-3">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500" alt="Curry" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-brand-red/20 transition-colors"></div>
+                    </div>
+                    <h4 class="font-bold text-center group-hover:text-brand-red transition-colors">Curry & Rice</h4>
+                </div>
+
+                <div class="category-card group cursor-pointer reveal-on-scroll" style="transition-delay: 400ms;">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-3">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Fast Food" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-brand-red/20 transition-colors"></div>
+                    </div>
+                    <h4 class="font-bold text-center group-hover:text-brand-red transition-colors">Fast Food</h4>
+                </div>
+
+                <div class="category-card group cursor-pointer reveal-on-scroll" style="transition-delay: 500ms;">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-3">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500" alt="Coffee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-brand-red/20 transition-colors"></div>
+                    </div>
+                    <h4 class="font-bold text-center group-hover:text-brand-red transition-colors">Beverages</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Dishes -->
+    <section class="py-24 bg-brand-dark">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <span class="text-brand-red font-bold uppercase tracking-wider text-sm">Chef's Recommendations</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2">Signature Dishes</h2>
+                </div>
+                <a href="#" class="hidden md:inline-block text-gray-400 hover:text-brand-red transition-colors mt-4 md:mt-0">View Full Menu &rarr;</a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Dish 1 -->
+                <div class="bg-brand-surface rounded-2xl overflow-hidden border border-white/5 group hover:border-brand-red/50 transition-all reveal-on-scroll">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800" alt="Dish" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Royal Tandoori Platter</h3>
+                            <span class="text-brand-red font-bold">₹420</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Whole chicken marinated in yogurt and secret spices, roasted in our traditional clay oven.</p>
+                        <button class="w-full py-2 border border-brand-red text-brand-red rounded hover:bg-brand-red hover:text-white transition-colors font-medium text-sm uppercase">Add to Order</button>
+                    </div>
+                </div>
+
+                <!-- Dish 2 -->
+                <div class="bg-brand-surface rounded-2xl overflow-hidden border border-white/5 group hover:border-brand-red/50 transition-all reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800" alt="Dish" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Hyderabadi Biryani</h3>
+                            <span class="text-brand-red font-bold">₹380</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Long-grain basmati rice slow-cooked with succulent chicken, saffron, and whole spices.</p>
+                        <button class="w-full py-2 border border-brand-red text-brand-red rounded hover:bg-brand-red hover:text-white transition-colors font-medium text-sm uppercase">Add to Order</button>
+                    </div>
+                </div>
+
+                <!-- Dish 3 -->
+                <div class="bg-brand-surface rounded-2xl overflow-hidden border border-white/5 group hover:border-brand-red/50 transition-all reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1606491956689-2ea28c674675?w=800" alt="Dish" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Special Tikka Roll</h3>
+                            <span class="text-brand-red font-bold">₹180</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Juicy chargrilled chicken chunks wrapped in a soft buttered paratha with mint chutney.</p>
+                        <button class="w-full py-2 border border-brand-red text-brand-red rounded hover:bg-brand-red hover:text-white transition-colors font-medium text-sm uppercase">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-brand-surface border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <div class="flex justify-center items-center gap-2 mb-2">
+                    <span class="material-symbols-outlined text-yellow-500 fill-current">star</span>
+                    <span class="text-2xl font-bold">4.8</span>
+                </div>
+                <h2 class="text-3xl font-bold">Loved by 155+ Foodies</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="p-8 bg-brand-dark rounded-2xl border border-white/5 reveal-on-scroll">
+                    <div class="flex gap-1 text-yellow-500 mb-4">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"The Tandoori chicken here is undoubtedly the best in Pulwama. Perfectly charred and spicy!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-red flex items-center justify-center font-bold">JD</div>
+                        <div>
+                            <div class="font-bold text-sm">Junaid Dar</div>
+                            <div class="text-xs text-gray-500">Local Guide</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-8 bg-brand-dark/50 rounded-2xl border border-brand-red/30 relative reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="flex gap-1 text-yellow-500 mb-4">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Incredible aroma of Biryani. The portion sizes are generous and the service is premium."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center font-bold">AM</div>
+                        <div>
+                            <div class="font-bold text-sm">Amina Mir</div>
+                            <div class="text-xs text-gray-500">Food Blogger</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-8 bg-brand-dark rounded-2xl border border-white/5 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="flex gap-1 text-yellow-500 mb-4">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star_half</span>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"Ordered on WhatsApp and it arrived within 25 minutes piping hot. The Rolls are a lifesaver."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center font-bold">RK</div>
+                        <div>
+                            <div class="font-bold text-sm">Rahul K.</div>
+                            <div class="text-xs text-gray-500">Frequent Diner</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-16 bg-brand-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 text-center">Inside Peppigo</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 h-[500px]">
+                <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Interior">
+                </div>
+                <div class="rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Food">
+                </div>
+                <div class="rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Coffee">
+                </div>
+                <div class="col-span-2 rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Barista">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact Section -->
+    <section id="contact" class="py-24 bg-brand-surface">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12">
+                
+                <!-- Contact Info & Form -->
+                <div>
+                    <h2 class="text-4xl font-bold mb-8 text-white">Visit or Order</h2>
+                    
+                    <div class="space-y-8 mb-12">
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center shrink-0 border border-brand-red/20">
+                                <span class="material-symbols-outlined text-brand-red">location_on</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Location</h4>
+                                <p class="text-gray-400 font-light">
+                                    Drussu Road, near New Bus Stand,<br>
+                                    Pulwama, Jammu and Kashmir 192301
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center shrink-0 border border-brand-red/20">
+                                <span class="material-symbols-outlined text-brand-red">schedule</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Opening Hours</h4>
+                                <p class="text-gray-400 font-light">Mon - Sun: 10:00 AM - 10:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <a href="tel:+91XXXXXXXXXX" class="flex-1 py-3 border border-brand-red text-brand-red text-center rounded-lg font-bold hover:bg-brand-red hover:text-white transition-all">Call Now</a>
+                            <a href="https://wa.me/91XXXXXXXXXX" class="flex-1 py-3 bg-green-600 text-white text-center rounded-lg font-bold hover:bg-green-700 transition-all flex justify-center items-center gap-2">
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Simple Inquiry Form -->
+                    <form id="contactForm" class="bg-brand-dark p-8 rounded-2xl border border-white/5">
+                        <h4 class="text-xl font-bold mb-6">Send an Inquiry</h4>
+                        <div class="space-y-4">
+                            <input type="text" placeholder="Your Name" class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-red text-white" required>
+                            <input type="tel" placeholder="Phone Number" class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-red text-white" required>
+                            <textarea placeholder="Message" rows="3" class="w-full bg-brand-surface border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-red text-white"></textarea>
+                            <button type="submit" class="w-full bg-brand-red text-white font-bold py-3 rounded-lg hover:bg-red-700 transition-colors">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Google Map Embed -->
+                <div class="h-full min-h-[400px] rounded-3xl overflow-hidden border border-white/10 relative shadow-2xl">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3310.6865618428233!2d74.896!3d33.871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDUyJzE1LjYiTiA3NMKwNTMnNDUuNiJF!5e0!3m2!1sen!2sin!4v1625123456789!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; filter: grayscale(1) contrast(1.2) brightness(0.8);" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                    <!-- Overlay to match theme -->
+                    <div class="absolute inset-0 pointer-events-none border-4 border-white/5 rounded-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand-red p-1 rounded">
+                        <span class="material-symbols-outlined text-white text-xl">restaurant</span>
+                    </div>
+                    <span class="text-2xl font-black text-white">peppigo</span>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red hover:text-white transition-colors">FB</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red hover:text-white transition-colors">IG</a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red hover:text-white transition-colors">X</a>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-gray-600 text-sm">
+                <p>&copy; 2024 Peppigo Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="fixed bottom-8 right-8 z-50 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 animate-bounce-slow">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="w-8 h-8" alt="Chat">
+    </a>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
